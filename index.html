@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===== SEO ===== -->
+<title>Ztrans — Voyagez en car partout en France, en toute confiance</title>
+<meta name="description" content="Ztrans, compagnie de voyage par car : liaisons quotidiennes entre les grandes villes de France, confort, sécurité et ponctualité. Consultez nos destinations et nos tarifs.">
+<meta property="og:title" content="Ztrans — Votre confiance, notre engagement">
+<meta property="og:description" content="Compagnie de voyage par car reliant les grandes villes françaises. Confort, sécurité, ponctualité.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/logo-ztrans.png">
+
+<!-- ===== Polices : Space Grotesk (titres, caractère géométrique et dynamique),
+     IBM Plex Sans (texte courant), IBM Plex Mono (tableau des départs, esprit "panneau de gare") ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =========================================================
+     HEADER — barre utilitaire + navigation, se condense au scroll
+========================================================= -->
+<header class="site-header" id="siteHeader">
+
+  <!-- Barre utilitaire : disparaît progressivement au scroll -->
+  <div class="utility-bar" id="utilityBar">
+    <div class="container utility-inner">
+      <span>Assistance voyageurs : <a href="tel:+33123456789">01 23 45 67 89</a></span>
+      <span>Agences ouvertes du lundi au samedi, 7h–20h</span>
+    </div>
+  </div>
+
+  <div class="container header-inner">
+    <a href="#accueil" class="logo-link">
+      <img src="images/logo-ztrans.png" alt="Logo Ztrans, votre confiance, notre engagement" class="logo-img">
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="#accueil" class="nav-link">Accueil</a></li>
+        <li><a href="#destinations" class="nav-link">Destinations</a></li>
+        <li><a href="#tarifs" class="nav-link">Tarifs</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- =========================================================
+       HERO — asymétrique : panneau texte sombre + photo en diagonale
+  ========================================================= -->
+  <section class="hero" id="accueil">
+    <div class="hero-panel">
+      <p class="eyebrow">Réseau national de cars</p>
+      <h1>La route, en toute confiance.</h1>
+      <p class="hero-text">
+        Ztrans relie chaque jour les grandes villes de France : des cars récents,
+        des chauffeurs expérimentés, et des horaires tenus. Votre trajet commence
+        ici, sans mauvaise surprise.
+      </p>
+      <div class="hero-actions">
+        <a href="#destinations" class="btn btn-primary">Voir nos destinations</a>
+        <a href="tel:+33123456789" class="hero-phone">01 23 45 67 89</a>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <img src="images/bus-route-2.jpg" alt="Autocar Ztrans vu de haut, circulant sur une autoroute bordée de verdure" class="photo-duotone">
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TABLEAU DES DÉPARTS — élément signature, esprit panneau de gare
+  ========================================================= -->
+  <section class="departures" aria-label="Aperçu des lignes et tarifs">
+    <div class="departures-track" id="departuresTrack">
+      <!-- Chaque ligne est cliquable : elle fait défiler jusqu'à la destination correspondante -->
+      <button class="departure-row" data-route="lyon">
+        <span class="dep-code">PAR <span class="dep-arrow">→</span> LYO</span>
+        <span class="dep-time">06:20</span>
+        <span class="dep-price">9,90&nbsp;€</span>
+      </button>
+      <button class="departure-row" data-route="marseille">
+        <span class="dep-code">PAR <span class="dep-arrow">→</span> MRS</span>
+        <span class="dep-time">07:45</span>
+        <span class="dep-price">14,90&nbsp;€</span>
+      </button>
+      <button class="departure-row" data-route="lille">
+        <span class="dep-code">PAR <span class="dep-arrow">→</span> LIL</span>
+        <span class="dep-time">08:10</span>
+        <span class="dep-price">7,90&nbsp;€</span>
+      </button>
+      <button class="departure-row" data-route="bordeaux">
+        <span class="dep-code">PAR <span class="dep-arrow">→</span> BOR</span>
+        <span class="dep-time">09:30</span>
+        <span class="dep-price">12,90&nbsp;€</span>
+      </button>
+      <button class="departure-row" data-route="strasbourg">
+        <span class="dep-code">PAR <span class="dep-arrow">→</span> STR</span>
+        <span class="dep-time">10:15</span>
+        <span class="dep-price">11,90&nbsp;€</span>
+      </button>
+      <button class="departure-row" data-route="nantes">
+        <span class="dep-code">PAR <span class="dep-arrow">→</span> NAN</span>
+        <span class="dep-time">11:00</span>
+        <span class="dep-price">9,50&nbsp;€</span>
+      </button>
+      <!-- La liste est dupliquée en JS pour un défilement continu -->
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DESTINATIONS — bento grid (tailles variées, pas une grille uniforme)
+  ========================================================= -->
+  <section class="section destinations" id="destinations">
+    <div class="container">
+      <p class="eyebrow eyebrow-dark">Nos destinations</p>
+      <h2 class="section-title">Six lignes, un seul réseau</h2>
+
+      <div class="bento-grid">
+
+        <article class="bento-tile bento-large" id="route-lyon" data-route="lyon">
+          <img src="images/bus-route-1.jpg" alt="Autocar Ztrans roulant sur une route de campagne en direction de Lyon" class="photo-duotone" loading="lazy">
+          <div class="tile-caption">
+            <span class="tile-route">Paris → Lyon</span>
+            <span class="tile-meta">4h15 de trajet · dès 9,90&nbsp;€</span>
+          </div>
+        </article>
+
+        <article class="bento-tile" id="route-marseille" data-route="marseille">
+          <img src="images/bus-route-3.jpg" alt="Autocar Ztrans en mouvement sur l'autoroute en direction de Marseille" class="photo-duotone hue-a" loading="lazy">
+          <div class="tile-caption">
+            <span class="tile-route">Paris → Marseille</span>
+            <span class="tile-meta">7h30 · dès 14,90&nbsp;€</span>
+          </div>
+        </article>
+
+        <article class="bento-tile" id="route-lille" data-route="lille">
+          <img src="images/bus-route-4.jpg" alt="Autocar Ztrans face à la route, phares allumés, en direction de Lille" class="photo-duotone hue-b" loading="lazy">
+          <div class="tile-caption">
+            <span class="tile-route">Paris → Lille</span>
+            <span class="tile-meta">2h10 · dès 7,90&nbsp;€</span>
+          </div>
+        </article>
+
+        <article class="bento-tile bento-wide" id="route-bordeaux" data-route="bordeaux">
+          <img src="images/bus-route-2.jpg" alt="Autocar Ztrans vu de haut sur une autoroute en direction de Bordeaux" class="photo-duotone hue-c" loading="lazy">
+          <div class="tile-caption">
+            <span class="tile-route">Paris → Bordeaux</span>
+            <span class="tile-meta">5h50 · dès 12,90&nbsp;€</span>
+          </div>
+        </article>
+
+        <article class="bento-tile" id="route-strasbourg" data-route="strasbourg">
+          <img src="images/bus-route-1.jpg" alt="Autocar Ztrans sur la route en direction de Strasbourg" class="photo-duotone hue-d" loading="lazy">
+          <div class="tile-caption">
+            <span class="tile-route">Paris → Strasbourg</span>
+            <span class="tile-meta">5h20 · dès 11,90&nbsp;€</span>
+          </div>
+        </article>
+
+        <article class="bento-tile" id="route-nantes" data-route="nantes">
+          <img src="images/bus-route-3.jpg" alt="Autocar Ztrans en direction de Nantes, vue de trois quarts" class="photo-duotone hue-e" loading="lazy">
+          <div class="tile-caption">
+            <span class="tile-route">Paris → Nantes</span>
+            <span class="tile-meta">3h40 · dès 9,50&nbsp;€</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TARIFS — présentés comme des billets (esprit "ticket de voyage")
+  ========================================================= -->
+  <section class="section fares" id="tarifs">
+    <div class="container">
+      <div class="fares-intro">
+        <div>
+          <p class="eyebrow eyebrow-dark">Nos tarifs</p>
+          <h2 class="section-title">Trois façons de voyager avec nous</h2>
+        </div>
+        <div class="fares-media">
+          <img src="images/voyageurs-bagages.jpg" alt="Groupe de voyageurs avec leurs bagages devant un autocar Ztrans" class="photo-duotone" loading="lazy">
+        </div>
+      </div>
+
+      <div class="ticket-grid">
+
+        <article class="ticket">
+          <div class="ticket-main">
+            <span class="ticket-label">Aller simple</span>
+            <span class="ticket-price">9,90&nbsp;€<small>/trajet</small></span>
+            <ul class="ticket-list">
+              <li>Valable sur toutes nos lignes</li>
+              <li>1 bagage en soute inclus</li>
+              <li>Réservation jusqu'à 30 min avant départ</li>
+            </ul>
+          </div>
+          <div class="ticket-stub">Simple</div>
+        </article>
+
+        <article class="ticket ticket-featured">
+          <div class="ticket-main">
+            <span class="ticket-label">Aller-retour</span>
+            <span class="ticket-price">17,90&nbsp;€<small>/trajet</small></span>
+            <ul class="ticket-list">
+              <li>Économie vs. 2 allers simples</li>
+              <li>2 bagages en soute inclus</li>
+              <li>Modification gratuite une fois</li>
+            </ul>
+          </div>
+          <div class="ticket-stub">Populaire</div>
+        </article>
+
+        <article class="ticket">
+          <div class="ticket-main">
+            <span class="ticket-label">Pass Fréquent Voyageur</span>
+            <span class="ticket-price">39&nbsp;€<small>/mois</small></span>
+            <ul class="ticket-list">
+              <li>Trajets illimités sur une ligne</li>
+              <li>Embarquement prioritaire</li>
+              <li>Sans engagement, résiliable à tout moment</li>
+            </ul>
+          </div>
+          <div class="ticket-stub">Abonnement</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       POURQUOI ZTRANS — image + liste éditoriale (pas de cartes identiques)
+  ========================================================= -->
+  <section class="section why">
+    <div class="container why-grid">
+
+      <div class="why-media">
+        <img src="images/voyageurs-embarquement.jpg" alt="Voyageuse montant à bord d'un autocar Ztrans avec son sac à dos" class="photo-duotone">
+      </div>
+
+      <div class="why-content">
+        <p class="eyebrow eyebrow-dark">Pourquoi voyager avec nous</p>
+        <h2 class="section-title">Ce que vous retrouvez à chaque trajet</h2>
+
+        <dl class="reason-list">
+          <div class="reason">
+            <dt>
+              <svg class="reason-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M8 28C12 20 16 14 20 14C24 14 22 22 26 22C29 22 30 18 32 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              Confort
+            </dt>
+            <dd>Sièges inclinables, prises USB à chaque rangée et wifi à bord sur toutes nos lignes.</dd>
+          </div>
+
+          <div class="reason">
+            <dt>
+              <svg class="reason-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M20 6L32 11V19C32 27 27 32 20 34C13 32 8 27 8 19V11L20 6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              Sécurité
+            </dt>
+            <dd>Chauffeurs certifiés, entretien mécanique rigoureux et cars contrôlés avant chaque départ.</dd>
+          </div>
+
+          <div class="reason">
+            <dt>
+              <svg class="reason-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <circle cx="20" cy="20" r="13" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M20 12V20L26 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              Ponctualité
+            </dt>
+            <dd>Horaires tenus grâce à un suivi en temps réel de chaque véhicule sur le réseau.</dd>
+          </div>
+
+          <div class="reason">
+            <dt>
+              <svg class="reason-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <circle cx="9" cy="30" r="3" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="31" cy="30" r="3" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="20" cy="10" r="3" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M11 28L18 13M29 28L22 13" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              Réseau étendu
+            </dt>
+            <dd>Plus de 30 villes desservies chaque jour, avec des correspondances pensées pour vous.</dd>
+          </div>
+        </dl>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTACT — informations pratiques + formulaire simple
+  ========================================================= -->
+  <section class="section contact" id="contact">
+    <div class="container contact-grid">
+
+      <div class="contact-info">
+        <p class="eyebrow eyebrow-dark">Contact</p>
+        <h2 class="section-title">Nos gares routières</h2>
+
+        <ul class="station-list">
+          <li>
+            <strong>Paris — Bercy Seine</strong>
+            <span>Quai 12, 75012 Paris</span>
+          </li>
+          <li>
+            <strong>Lyon — Perrache</strong>
+            <span>Cours de Verdun, 69002 Lyon</span>
+          </li>
+          <li>
+            <strong>Marseille — Saint-Charles</strong>
+            <span>Esplanade Saint-Charles, 13001 Marseille</span>
+          </li>
+        </ul>
+
+        <div class="contact-details">
+          <p><strong>Téléphone</strong><br><a href="tel:+33123456789">01 23 45 67 89</a></p>
+          <p><strong>Agences</strong><br>Lundi – Samedi, 7h00 – 20h00</p>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <h3>Une question ? Écrivez-nous</h3>
+
+        <div class="form-group">
+          <label for="ctName">Nom complet *</label>
+          <input type="text" id="ctName" name="ctName" required>
+          <span class="error-msg" id="err-ctName"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="ctEmail">Email *</label>
+          <input type="email" id="ctEmail" name="ctEmail" required>
+          <span class="error-msg" id="err-ctEmail"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="ctMessage">Message *</label>
+          <textarea id="ctMessage" name="ctMessage" rows="4" required></textarea>
+          <span class="error-msg" id="err-ctMessage"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+        <p class="form-success" id="formSuccess" role="status" aria-live="polite"></p>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+
+    <div class="footer-brand">
+      <span class="footer-logo"><span class="footer-logo-z">Z</span>trans</span>
+      <p>Votre confiance, notre engagement.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#tarifs">Tarifs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h3>Suivez-nous</h3>
+      <div class="social-icons">
+        <a href="#" aria-label="Ztrans sur Facebook">Facebook</a>
+        <a href="#" aria-label="Ztrans sur Instagram">Instagram</a>
+        <a href="#" aria-label="Ztrans sur X">X</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Ztrans. Tous droits réservés. — Mentions légales</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
